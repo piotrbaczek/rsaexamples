@@ -2,18 +2,12 @@
 
 namespace piotrbaczek\rsaexamples\Rsa\Common;
 
-use phpseclib4\Crypt\Common\PrivateKey;
 use phpseclib4\Math\BigInteger;
 use ReflectionException;
 use ReflectionObject;
 
 class PrivateKeyWrapper extends KeyWrapper
 {
-    public function __construct(PrivateKey $privateKey)
-    {
-        parent::__construct($privateKey);
-    }
-
     /**
      * @return PublicKeyWrapper
      */
