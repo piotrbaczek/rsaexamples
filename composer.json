@@ -19,7 +19,7 @@
     }
   },
   "scripts": {
-    "phpstan": "vendor/bin/phpstan analyse --configuration=phpstan.neon --memory-limit=1G --no-progress",
+    "phpstan": "vendor/bin/phpstan analyse --memory-limit=1G --no-progress --level 5 ./src",
     "test": "vendor/bin/phpunit ./tests"
   }
 }
