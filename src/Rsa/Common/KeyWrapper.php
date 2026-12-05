@@ -8,7 +8,7 @@ use ReflectionObject;
 
 abstract class KeyWrapper
 {
-    public abstract function getKey();
+    abstract public function getKey();
 
     /**
      * @return BigInteger

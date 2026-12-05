@@ -11,7 +11,6 @@ class PrivateKeyWrapper extends KeyWrapper
 {
     public function __construct(private PrivateKey $key)
     {
-
     }
 
     public function getKey(): PrivateKey
