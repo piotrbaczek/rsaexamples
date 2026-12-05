@@ -1,6 +1,6 @@
 <?php
 
-namespace piotrbaczek\rsaexamples\Mldsa\Common;
+namespace piotrbaczek\rsaexamples\MlDsa\Common;
 
 use phpseclib4\Crypt\MLDSA\PrivateKey;
 

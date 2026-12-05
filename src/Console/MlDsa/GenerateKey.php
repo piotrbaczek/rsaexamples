@@ -1,11 +1,11 @@
 <?php
 
-namespace piotrbaczek\rsaexamples\Console\Mldsa;
+namespace piotrbaczek\rsaexamples\Console\MlDsa;
 
 use Override;
-use piotrbaczek\rsaexamples\Mldsa\Common\MlDsaAlgorithm;
-use piotrbaczek\rsaexamples\Mldsa\Common\MldsaWrapper;
-use piotrbaczek\rsaexamples\Mldsa\KeyGenerator;
+use piotrbaczek\rsaexamples\MlDsa\Common\MlDsaAlgorithm;
+use piotrbaczek\rsaexamples\MlDsa\Common\MlDsaWrapper;
+use piotrbaczek\rsaexamples\MlDsa\KeyGenerator;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
@@ -22,7 +22,7 @@ class GenerateKey extends Command
 
     #[Override] protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        $keyGenerator = new KeyGenerator(new MldsaWrapper());
+        $keyGenerator = new KeyGenerator(new MlDsaWrapper());
         $keyGenerator->generate(
             $input->getArgument('algo'),
             $input->getArgument('password'),

@@ -1,12 +1,12 @@
 <?php
 
-namespace piotrbaczek\rsaexamples\Mldsa\Common;
+namespace piotrbaczek\rsaexamples\MlDsa\Common;
 
 use phpseclib4\Crypt\MLDSA\PublicKey;
 
-class PublicKeyWrapper
+readonly class PublicKeyWrapper
 {
-    public function __construct(private readonly PublicKey $key)
+    public function __construct(private PublicKey $key)
     {
 
     }

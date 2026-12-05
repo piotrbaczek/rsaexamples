@@ -1,13 +1,13 @@
 <?php
 
-namespace piotrbaczek\rsaexamples\Mldsa;
+namespace piotrbaczek\rsaexamples\MlDsa;
 
-use piotrbaczek\rsaexamples\Mldsa\Common\MlDsaAlgorithm;
-use piotrbaczek\rsaexamples\Mldsa\Common\MldsaInterface;
+use piotrbaczek\rsaexamples\MlDsa\Common\MlDsaAlgorithm;
+use piotrbaczek\rsaexamples\MlDsa\Common\MlDsaInterface;
 
 readonly class KeyGenerator
 {
-    public function __construct(private MldsaInterface $mldsa)
+    public function __construct(private MlDsaInterface $mldsa)
     {
 
     }

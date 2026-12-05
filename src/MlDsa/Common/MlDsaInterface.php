@@ -1,8 +1,8 @@
 <?php
 
-namespace piotrbaczek\rsaexamples\Mldsa\Common;
+namespace piotrbaczek\rsaexamples\MlDsa\Common;
 
-interface MldsaInterface
+interface MlDsaInterface
 {
     public function generate(MlDsaAlgorithm $algorithm): PrivateKeyWrapper;
 }
