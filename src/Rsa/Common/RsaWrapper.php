@@ -3,6 +3,9 @@
 namespace piotrbaczek\rsaexamples\Rsa\Common;
 
 use phpseclib4\Crypt\RSA;
+use phpseclib4\Crypt\RSA\PrivateKey;
+use phpseclib4\Crypt\RSA\PublicKey;
+use PHPUnit\Framework\Assert;
 
 class RsaWrapper implements RsaInterface
 {
@@ -23,7 +26,11 @@ class RsaWrapper implements RsaInterface
      */
     public function loadPrivateKey(string $key, string $password = ''): PrivateKeyWrapper
     {
-        return new PrivateKeyWrapper(RSA::loadPrivateKey($key, $password));
+        $privateKey = RSA::loadPrivateKey($key, $password);
+
+        Assert::assertInstanceOf(PrivateKey::class, $privateKey);
+
+        return new PrivateKeyWrapper($privateKey);
     }
 
     /**
@@ -33,7 +40,11 @@ class RsaWrapper implements RsaInterface
      */
     public function loadPublicKey(string $key): PublicKeyWrapper
     {
-        return new PublicKeyWrapper(RSA::loadPublicKey($key));
+        $publicKey = RSA::loadPublicKey($key);
+
+        Assert::assertInstanceOf(PublicKey::class, $publicKey);
+
+        return new PublicKeyWrapper($publicKey);
     }
 
     /**

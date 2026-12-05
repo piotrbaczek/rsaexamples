@@ -32,8 +32,7 @@ class KeyGenerator
         string $directoryPath,
         string $privateKeyFileName,
         string $publicKeyFileName
-    ): bool
-    {
+    ): bool {
         /** @var PrivateKeyWrapper $privateKey */
         $privateKey = $this->rsa->createKey($bits);
         $privateKeyAsString = $privateKey->setPassword($password)->toString('PKCS8');
@@ -41,12 +40,14 @@ class KeyGenerator
         $publicKeyAsString = $privateKey->getPublicKey()->toString('PKCS8');
 
         $privateKeySaved = file_put_contents(
-                $directoryPath . DIRECTORY_SEPARATOR . $privateKeyFileName,
-                $privateKeyAsString) !== false;
+            $directoryPath . DIRECTORY_SEPARATOR . $privateKeyFileName,
+            $privateKeyAsString
+        ) !== false;
 
         $publicKeySaved = file_put_contents(
-                $directoryPath . DIRECTORY_SEPARATOR . $publicKeyFileName,
-                $publicKeyAsString) !== false;
+            $directoryPath . DIRECTORY_SEPARATOR . $publicKeyFileName,
+            $publicKeyAsString
+        ) !== false;
 
         return $privateKeySaved && $publicKeySaved;
     }

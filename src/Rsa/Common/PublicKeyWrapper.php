@@ -2,22 +2,27 @@
 
 namespace piotrbaczek\rsaexamples\Rsa\Common;
 
-use phpseclib4\Crypt\Common\PublicKey;
+use phpseclib4\Crypt\RSA\PublicKey;
 
 class PublicKeyWrapper extends KeyWrapper
 {
-    public function __construct(PublicKey $publicKey)
+    public function __construct(private readonly PublicKey $key)
     {
-        parent::__construct($publicKey);
     }
 
-    public function encrypt(string $message)
+    public function getKey(): PublicKey
     {
-        return $this->getAsymmetricKey()->encrypt($message);
+        return $this->key;
+    }
+
+
+    public function encrypt(string $message): string
+    {
+        return $this->getKey()->encrypt($message);
     }
 
     public function toString(string $type): string
     {
-        return $this->getAsymmetricKey()->toString($type);
+        return $this->getKey()->toString($type);
     }
 }

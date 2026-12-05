@@ -7,7 +7,9 @@
     "phpseclib/phpseclib": "^4.0.2"
   },
   "require-dev": {
+    "phpstan/phpstan": "^2.4.0",
     "phpunit/phpunit": "13.*",
+    "squizlabs/php_codesniffer": "^4.0.4",
     "symfony/console": "8.*"
   },
   "autoload": {
@@ -17,6 +19,8 @@
     }
   },
   "scripts": {
-    "test": "vendor/bin/phpunit ./tests"
+    "phpcbf": "vendor/bin/phpcbf ./src/ ./tests/",
+    "phpstan": "vendor/bin/phpstan analyse --memory-limit=1G --no-progress --level 5 ./src",
+    "test": "phpunit ./tests/ --testdox --display-errors --display-warnings --colors=always"
   }
 }
