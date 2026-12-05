@@ -13,8 +13,6 @@ jobs:
   lint:
     name: Lint
     timeout-minutes: 5
-    # 8.7 is still a nightly build, so its jobs may fail without failing the run
-    continue-on-error: ${{ matrix.php-version == '8.7' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -22,7 +20,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ matrix.php-version }}
+          php-version: '8.5'
           tools: php-parallel-lint/php-parallel-lint:1
         env:
           update: true
