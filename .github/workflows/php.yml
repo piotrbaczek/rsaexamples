@@ -10,37 +10,16 @@ permissions:
   contents: read
 
 jobs:
-#  lint:
-#    name: Lint
-#    timeout-minutes: 5
-#    runs-on: ubuntu-latest
-#    steps:
-#      - name: Checkout
-#        uses: actions/checkout@v7
-#      - name: Setup PHP
-#        uses: shivammathur/setup-php@v2
-#        with:
-#          php-version: '8.5'
-#          tools: php-parallel-lint/php-parallel-lint:1
-#        env:
-#          update: true
-#      - name: Lint
-#        run: parallel-lint --show-deprecated build phpseclib tests
   build:
-
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v7
-
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.5'
-
       - name: Validate composer.json and composer.lock
         run: composer validate --strict
-
       - name: Cache Composer packages
         id: composer-cache
         uses: actions/cache@v3
@@ -49,13 +28,8 @@ jobs:
           key: ${{ runner.os }}-php-${{ hashFiles('**/composer.lock') }}
           restore-keys: |
             ${{ runner.os }}-php-
-
-      - name: Install dependencies
+      - name: Composer Install dependencies
         run: composer install --prefer-dist --no-progress
-
-      # Add a test script to composer.json, for instance: "test": "vendor/bin/phpunit"
-      # Docs: https://getcomposer.org/doc/articles/scripts.md
-
       - name: Run test suite
         run: composer run-script test
   quality_tools:
@@ -77,9 +51,9 @@ jobs:
           key: ${{ runner.os }}-php-${{ hashFiles('**/composer.lock') }}
           restore-keys: |
             ${{ runner.os }}-php-
-      - name: Composer Install
-        run: composer update --with-all-dependencies --no-interaction
-      - name: PHP_CodeSniffer
+      - name: Composer Install dependencies
+        run: composer install --prefer-dist --no-progress
+      - name: Run PHP Codesniffer
         run: vendor/bin/phpcs --standard=build/php_codesniffer.xml
-      - name: PHPStan
-        run: composer phpstan
+      - name: Run PHPStan
+        run: composer run phpstan
