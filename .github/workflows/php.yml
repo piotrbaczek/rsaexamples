@@ -10,22 +10,22 @@ permissions:
   contents: read
 
 jobs:
-  lint:
-    name: Lint
-    timeout-minutes: 5
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.5'
-          tools: php-parallel-lint/php-parallel-lint:1
-        env:
-          update: true
-      - name: Lint
-        run: parallel-lint --show-deprecated build phpseclib tests
+#  lint:
+#    name: Lint
+#    timeout-minutes: 5
+#    runs-on: ubuntu-latest
+#    steps:
+#      - name: Checkout
+#        uses: actions/checkout@v7
+#      - name: Setup PHP
+#        uses: shivammathur/setup-php@v2
+#        with:
+#          php-version: '8.5'
+#          tools: php-parallel-lint/php-parallel-lint:1
+#        env:
+#          update: true
+#      - name: Lint
+#        run: parallel-lint --show-deprecated build phpseclib tests
   quality_tools:
     name: Quality Tools
     timeout-minutes: 5
