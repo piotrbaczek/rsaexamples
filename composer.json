@@ -20,6 +20,6 @@
   },
   "scripts": {
     "phpstan": "vendor/bin/phpstan analyse --memory-limit=1G --no-progress --level 5 ./src",
-    "test": "vendor/bin/phpunit ./tests"
+    "test": "phpunit ./tests/ --testdox --display-errors --display-warnings --colors=always"
   }
 }
