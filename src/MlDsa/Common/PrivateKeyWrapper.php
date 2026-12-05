@@ -8,7 +8,6 @@ class PrivateKeyWrapper
 {
     public function __construct(private PrivateKey $key)
     {
-
     }
 
     public function setPassword(string $password): static

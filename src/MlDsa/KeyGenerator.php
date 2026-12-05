@@ -9,7 +9,6 @@ readonly class KeyGenerator
 {
     public function __construct(private MlDsaInterface $mldsa)
     {
-
     }
     public function generate(
         string $algorithm,
@@ -17,8 +16,7 @@ readonly class KeyGenerator
         string $directoryPath,
         string $privateKeyFileName,
         string $publicKeyFileName
-    ): bool
-    {
+    ): bool {
         $privateKey = $this->mldsa->generate(MlDsaAlgorithm::tryFrom($algorithm));
 
         $privateKeyAsString = $privateKey->setPassword($password)->toString('PKCS8');
@@ -26,14 +24,14 @@ readonly class KeyGenerator
         $publicKeyAsString = $privateKey->getPublicKey()->toString('PKCS8');
 
         $privateKeySaved = file_put_contents(
-                $directoryPath . DIRECTORY_SEPARATOR . $privateKeyFileName,
-                $privateKeyAsString
-            ) !== false;
+            $directoryPath . DIRECTORY_SEPARATOR . $privateKeyFileName,
+            $privateKeyAsString
+        ) !== false;
 
         $publicKeySaved = file_put_contents(
-                $directoryPath . DIRECTORY_SEPARATOR . $publicKeyFileName,
-                $publicKeyAsString
-            ) !== false;
+            $directoryPath . DIRECTORY_SEPARATOR . $publicKeyFileName,
+            $publicKeyAsString
+        ) !== false;
 
         return $privateKeySaved && $publicKeySaved;
     }

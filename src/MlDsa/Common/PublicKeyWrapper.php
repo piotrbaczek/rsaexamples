@@ -8,7 +8,6 @@ readonly class PublicKeyWrapper
 {
     public function __construct(private PublicKey $key)
     {
-
     }
 
     public function getKey(): PublicKey
