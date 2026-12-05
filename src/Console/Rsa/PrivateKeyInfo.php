@@ -3,14 +3,14 @@
 namespace piotrbaczek\rsaexamples\Console\Rsa;
 
 use Override;
+use piotrbaczek\rsaexamples\Rsa\Common\RsaWrapper;
 use piotrbaczek\rsaexamples\Rsa\KeyGenerator;
+use piotrbaczek\rsaexamples\Rsa\PrivateKeyInfo as CommonPrivateKeyInfo;
 use ReflectionException;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
-use piotrbaczek\rsaexamples\Rsa\PrivateKeyInfo as CommonPrivateKeyInfo;
-use piotrbaczek\rsaexamples\Rsa\Common\RsaWrapper;
 
 class PrivateKeyInfo extends Command
 {

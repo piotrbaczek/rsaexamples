@@ -2,12 +2,12 @@
 
 namespace piotrbaczek\rsaexamples\Console\Rsa;
 
+use piotrbaczek\rsaexamples\Rsa\Common\RsaWrapper;
+use piotrbaczek\rsaexamples\Rsa\PublicKeyInfo as CommonPublicKeyInfo;
 use ReflectionException;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
-use piotrbaczek\rsaexamples\Rsa\Common\RsaWrapper;
-use piotrbaczek\rsaexamples\Rsa\PublicKeyInfo as CommonPublicKeyInfo;
 
 class PublicKeyInfo extends Command
 {
