@@ -2,9 +2,8 @@
 
 namespace piotrbaczek\rsaexamples\Rsa\Common;
 
-use phpseclib4\Crypt\Common\PrivateKey;
+use phpseclib4\Crypt\RSA\PrivateKey;
 use phpseclib4\Math\BigInteger;
-use ReflectionException;
 use ReflectionObject;
 
 class PrivateKeyWrapper extends KeyWrapper
@@ -28,7 +27,6 @@ class PrivateKeyWrapper extends KeyWrapper
 
     /**
      * @return BigInteger[]
-     * @throws ReflectionException
      */
     public function getPrimes(): array
     {
@@ -54,7 +52,6 @@ class PrivateKeyWrapper extends KeyWrapper
     }
 
     /**
-     * @throws ReflectionException
      */
     public function getPrivateExponent(): BigInteger
     {

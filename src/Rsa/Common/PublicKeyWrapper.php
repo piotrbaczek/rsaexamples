@@ -2,7 +2,7 @@
 
 namespace piotrbaczek\rsaexamples\Rsa\Common;
 
-use phpseclib4\Crypt\Common\PublicKey;
+use phpseclib4\Crypt\RSA\PublicKey;
 
 class PublicKeyWrapper extends KeyWrapper
 {
