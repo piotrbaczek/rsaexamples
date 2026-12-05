@@ -2,13 +2,39 @@
 
 namespace piotrbaczek\rsaexamples\Mldsa;
 
-use phpseclib4\Crypt\MLDSA;
+use piotrbaczek\rsaexamples\Mldsa\Common\MlDsaAlgorithm;
+use piotrbaczek\rsaexamples\Mldsa\Common\MldsaInterface;
 
-class KeyGenerator
+readonly class KeyGenerator
 {
-    public function generate()
+    public function __construct(private MldsaInterface $mldsa)
     {
-        $private = MLDSA::createKey('ML-DSA-65');
-        var_dump($private);
+
+    }
+    public function generate(
+        string $algorithm,
+        string $password,
+        string $directoryPath,
+        string $privateKeyFileName,
+        string $publicKeyFileName
+    ): bool
+    {
+        $privateKey = $this->mldsa->generate(MlDsaAlgorithm::tryFrom($algorithm));
+
+        $privateKeyAsString = $privateKey->setPassword($password)->toString('PKCS8');
+
+        $publicKeyAsString = $privateKey->getPublicKey()->toString('PKCS8');
+
+        $privateKeySaved = file_put_contents(
+                $directoryPath . DIRECTORY_SEPARATOR . $privateKeyFileName,
+                $privateKeyAsString
+            ) !== false;
+
+        $publicKeySaved = file_put_contents(
+                $directoryPath . DIRECTORY_SEPARATOR . $publicKeyFileName,
+                $publicKeyAsString
+            ) !== false;
+
+        return $privateKeySaved && $publicKeySaved;
     }
 }
