@@ -26,31 +26,6 @@ jobs:
 #          update: true
 #      - name: Lint
 #        run: parallel-lint --show-deprecated build phpseclib tests
-  quality_tools:
-    name: Quality Tools
-    timeout-minutes: 5
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.5'
-      - name: Cache Composer packages
-        id: composer-cache
-        uses: actions/cache@v3
-        with:
-          path: vendor
-          key: ${{ runner.os }}-php-${{ hashFiles('**/composer.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-php-
-      - name: Composer Install
-        run: composer update --with-all-dependencies --no-interaction
-      - name: PHP_CodeSniffer
-        run: vendor/bin/phpcs --standard=build/php_codesniffer.xml
-      - name: PHPStan
-        run: composer phpstan
   build:
 
     runs-on: ubuntu-latest
@@ -83,3 +58,28 @@ jobs:
 
       - name: Run test suite
         run: composer run-script test
+  quality_tools:
+    name: Quality Tools
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+      - name: Cache Composer packages
+        id: composer-cache
+        uses: actions/cache@v3
+        with:
+          path: vendor
+          key: ${{ runner.os }}-php-${{ hashFiles('**/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-php-
+      - name: Composer Install
+        run: composer update --with-all-dependencies --no-interaction
+      - name: PHP_CodeSniffer
+        run: vendor/bin/phpcs --standard=build/php_codesniffer.xml
+      - name: PHPStan
+        run: composer phpstan
