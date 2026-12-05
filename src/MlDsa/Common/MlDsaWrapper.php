@@ -1,0 +1,13 @@
+<?php
+
+namespace piotrbaczek\rsaexamples\MlDsa\Common;
+
+use phpseclib4\Crypt\MLDSA;
+
+class MlDsaWrapper implements MlDsaInterface
+{
+    public function generate(MlDsaAlgorithm $algorithm): PrivateKeyWrapper
+    {
+        return new PrivateKeyWrapper(MLDSA::createKey($algorithm->value));
+    }
+}
