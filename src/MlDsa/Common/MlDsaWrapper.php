@@ -12,6 +12,15 @@ class MlDsaWrapper implements MlDsaInterface
         return new PrivateKeyWrapper(MLDSA::createKey($algorithm->value));
     }
 
+    public function loadPrivateKey(string $key, string $password = ''): PrivateKeyWrapper
+    {
+        $privateKey = MLDSA::loadPrivateKey($key, $password);
+
+        Assert::assertInstanceOf(MLDSA\PrivateKey::class, $privateKey);
+
+        return new PrivateKeyWrapper($privateKey);
+    }
+
     public function loadPublicKey(string $key): PublicKeyWrapper
     {
         $publicKey = MLDSA::loadPublicKey($key);
