@@ -19,7 +19,10 @@ readonly class KeyGenerator
     ): bool {
         $privateKey = $this->mldsa->generate(MlDsaAlgorithm::tryFrom($algorithm));
 
-        $privateKeyAsString = $privateKey->setPassword($password)->toString('PKCS8');
+        $privateKeyAsString = $privateKey
+            ->setPassword($password)
+            ->setContext('rsa/examples')
+            ->toString('PKCS8');
 
         $publicKeyAsString = $privateKey->getPublicKey()->toString('PKCS8');
 

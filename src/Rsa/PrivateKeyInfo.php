@@ -39,7 +39,6 @@ class PrivateKeyInfo
 
     /**
      * @return BigInteger[]
-     * @throws ReflectionException
      */
     public function getPrimes(): array
     {
@@ -66,7 +65,6 @@ class PrivateKeyInfo
 
     /**
      * @return BigInteger
-     * @throws ReflectionException
      */
     public function getPrivateExponent(): BigInteger
     {

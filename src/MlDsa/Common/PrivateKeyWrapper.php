@@ -17,6 +17,13 @@ class PrivateKeyWrapper
         return $this;
     }
 
+    public function setContext(string $context): static
+    {
+        $this->key = $this->key->withContext($context);
+
+        return $this;
+    }
+
     public function toString(string $type): string
     {
         return $this->key->toString($type);

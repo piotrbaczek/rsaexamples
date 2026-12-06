@@ -19,4 +19,19 @@ readonly class PublicKeyWrapper
     {
         return $this->getKey()->toString($type);
     }
+
+    public function getParameterSet(): string
+    {
+        return $this->getKey()->getParameterSet();
+    }
+
+    public function getHash(): string
+    {
+        return $this->getKey()->getHash()->getHash();
+    }
+
+    public function getComment(): ?string
+    {
+        return $this->getKey()->getComment();
+    }
 }

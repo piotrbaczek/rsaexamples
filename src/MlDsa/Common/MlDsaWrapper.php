@@ -10,4 +10,11 @@ class MlDsaWrapper implements MlDsaInterface
     {
         return new PrivateKeyWrapper(MLDSA::createKey($algorithm->value));
     }
+
+    public function loadPublicKey(string $key): PublicKeyWrapper
+    {
+        $publicKey = MLDSA::loadPublicKey($key);
+
+        return new PublicKeyWrapper($publicKey);
+    }
 }
