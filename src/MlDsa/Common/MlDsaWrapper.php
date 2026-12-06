@@ -3,6 +3,7 @@
 namespace piotrbaczek\rsaexamples\MlDsa\Common;
 
 use phpseclib4\Crypt\MLDSA;
+use PHPUnit\Framework\Assert;
 
 class MlDsaWrapper implements MlDsaInterface
 {
@@ -14,6 +15,8 @@ class MlDsaWrapper implements MlDsaInterface
     public function loadPublicKey(string $key): PublicKeyWrapper
     {
         $publicKey = MLDSA::loadPublicKey($key);
+
+        Assert::assertInstanceOf(MLDSA\PublicKey::class, $publicKey);
 
         return new PublicKeyWrapper($publicKey);
     }
