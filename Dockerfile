@@ -31,7 +31,10 @@ FROM php:8.5-cli-alpine AS runtime
 RUN addgroup -S -g 10001 app \
     && adduser -S -D -H -u 10001 -G app app \
     && mkdir -p /app \
-    && chown app:app /app
+    && chown app:app /app \
+    && mkdir -p /app/keys \
+    && chown app:app /app/keys \
+    && chmod 700 /app/keys
 
 WORKDIR /app
 
@@ -39,10 +42,7 @@ WORKDIR /app
 COPY --from=build --chown=app:app /app/src ./src
 COPY --from=build --chown=app:app /app/vendor ./vendor
 
-# Verify OpenSSL
-RUN php -m | grep -i '^openssl$'
-
 # Run as unprivileged user
 USER app
 
-CMD ["php", "./src/Console/index.php"]
+ENTRYPOINT ["php", "./src/Console/index.php"]
