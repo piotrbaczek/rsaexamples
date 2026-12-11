@@ -18,7 +18,6 @@ abstract class KeyWrapper
     {
         $reflectionObject = new ReflectionObject($this->getKey());
         $modulus = $reflectionObject->getProperty('modulus');
-        $modulus->setAccessible(true);
 
         return $modulus->getValue($this->getKey());
     }
@@ -31,7 +30,6 @@ abstract class KeyWrapper
     {
         $reflectionObject = new ReflectionObject($this->getKey());
         $publicExponent = $reflectionObject->getProperty('publicExponent');
-        $publicExponent->setAccessible(true);
 
         return $publicExponent->getValue($this->getKey());
     }
