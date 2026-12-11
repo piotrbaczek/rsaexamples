@@ -26,9 +26,9 @@ class PublicKeyInfo extends Command
     {
         $publicKeyInfo = new CommonPublicKeyInfo(new RsaWrapper());
 
-        $keysPath = realpath(__DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . 'keys');
+        $keysPath = dirname(__DIR__, 3) . '/keys';
 
-        $publicKeyInfo->loadKey($keysPath . DIRECTORY_SEPARATOR . 'public.pem');
+        $publicKeyInfo->loadKey($keysPath . '/public.pem');
 
         $output->writeln('e = ' . $publicKeyInfo->getPublicExponent()->toString());
         $output->writeln('');
