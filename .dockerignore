@@ -1,0 +1,10 @@
+.git
+.github
+.gitignore
+
+keys/
+vendor/
+build/
+
+.phpunit.cache/
+.phpunit.result.cache

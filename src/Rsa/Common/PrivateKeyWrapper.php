@@ -32,7 +32,6 @@ class PrivateKeyWrapper extends KeyWrapper
     {
         $reflectionObject = new ReflectionObject($this->getKey());
         $primes = $reflectionObject->getProperty('primes');
-        $primes->setAccessible(true);
 
         return $primes->getValue($this->getKey());
     }
@@ -57,7 +56,6 @@ class PrivateKeyWrapper extends KeyWrapper
     {
         $reflectionObject = new ReflectionObject($this->getKey());
         $privateExponent = $reflectionObject->getProperty('privateExponent');
-        $privateExponent->setAccessible(true);
 
         return $privateExponent->getValue($this->getKey());
     }

@@ -23,10 +23,16 @@ class GenerateKey extends Command
     {
         $keyGenerator = new KeyGenerator(new RsaWrapper());
 
+        $directory = dirname(__DIR__, 3) . '/keys';
+
+        if (!is_dir($directory)) {
+            mkdir($directory, 0700, true);
+        }
+
         $keyGenerator->generate(
             $input->getArgument('length'),
             $input->getArgument('password'),
-            realpath(__DIR__ . '/../../../keys'),
+            $directory,
             'private.pem',
             'public.pem'
         );
