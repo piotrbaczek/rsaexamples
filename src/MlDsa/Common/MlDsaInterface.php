@@ -4,7 +4,7 @@ namespace piotrbaczek\rsaexamples\MlDsa\Common;
 
 interface MlDsaInterface
 {
-    public function generate(MlDsaAlgorithm $algorithm): PrivateKeyWrapper;
+    public function generate(MlDsaAlgorithm $algorithm, string $context): PrivateKeyWrapper;
 
     public function loadPublicKey(string $key): PublicKeyWrapper;
 }

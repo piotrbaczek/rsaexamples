@@ -7,7 +7,7 @@ use PHPUnit\Framework\Assert;
 
 class MlDsaWrapper implements MlDsaInterface
 {
-    public function generate(MlDsaAlgorithm $algorithm, string $context = ''): PrivateKeyWrapper
+    public function generate(MlDsaAlgorithm $algorithm, string $context): PrivateKeyWrapper
     {
         $key = MLDSA::createKey($algorithm->value)
             ->withContext($context);
