@@ -6,5 +6,9 @@ interface MlDsaInterface
 {
     public function generate(MlDsaAlgorithm $algorithm, string $context): PrivateKeyWrapper;
 
+    public function loadPrivateKey(string $key, string $password = ''): PrivateKeyWrapper;
+
     public function loadPublicKey(string $key): PublicKeyWrapper;
+
+    public function sign(PrivateKeyWrapper $privateKeyWrapper, string $message): array|string;
 }

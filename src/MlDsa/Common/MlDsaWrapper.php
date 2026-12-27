@@ -32,4 +32,9 @@ class MlDsaWrapper implements MlDsaInterface
 
         return new PublicKeyWrapper($publicKey);
     }
+
+    public function sign(PrivateKeyWrapper $privateKeyWrapper, string $message): array|string
+    {
+        return $privateKeyWrapper->sign($message);
+    }
 }

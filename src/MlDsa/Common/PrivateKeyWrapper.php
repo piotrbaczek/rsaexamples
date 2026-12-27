@@ -33,4 +33,9 @@ class PrivateKeyWrapper
     {
         return new PublicKeyWrapper($this->key->getPublicKey());
     }
+
+    public function sign(string $message): array|string
+    {
+        return $this->key->sign($message);
+    }
 }
