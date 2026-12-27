@@ -18,6 +18,7 @@ class GenerateKey extends Command
         $this->setDescription('Generates ML-DSA Keys');
         $this->addArgument('password', InputArgument::REQUIRED, 'Password for the key');
         $this->addArgument('algo', InputArgument::OPTIONAL, 'Algorithm of ML-DSA Key', MlDsaAlgorithm::MEDIUM->value);
+        $this->addArgument('context', InputArgument::OPTIONAL, 'Context', '');
     }
 
     #[Override] protected function execute(InputInterface $input, OutputInterface $output): int
@@ -28,7 +29,8 @@ class GenerateKey extends Command
             $input->getArgument('password'),
             realpath(__DIR__ . '/../../../keys'),
             'private_pqc.pem',
-            'public_pqc.pem'
+            'public_pqc.pem',
+            $input->getArgument('context')
         );
 
         return Command::SUCCESS;
