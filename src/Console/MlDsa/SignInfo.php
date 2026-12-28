@@ -9,7 +9,7 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
-use piotrbaczek\rsaexamples\MlDsa\SignInfo as MlDsaSigner;
+use piotrbaczek\rsaexamples\MlDsa\SignExample;
 
 class SignInfo extends Command
 {
@@ -25,17 +25,27 @@ class SignInfo extends Command
     {
         $mlDsaWrapper = new MlDsaWrapper();
 
-        $path = realpath(__DIR__ . '/../../../keys') . DIRECTORY_SEPARATOR . 'private_pqc.pem';
+        $privateKeyPath = realpath(__DIR__ . '/../../../keys') . DIRECTORY_SEPARATOR . 'private_pqc.pem';
 
-        $privateContents = file_get_contents($path);
+        $privateKeyWrapper = $mlDsaWrapper->loadPrivateKey(file_get_contents($privateKeyPath), $input->getArgument('password'));
 
-        $privateKeyWrapper = $mlDsaWrapper->loadPrivateKey($privateContents, $input->getArgument('password'));
+        $signer = new SignExample($mlDsaWrapper);
 
-        $signature = $mlDsaWrapper->sign($privateKeyWrapper, $input->getArgument('ciphertext'));
+        $ciphertext = $input->getArgument('ciphertext');
+
+        $signature = $signer->sign($privateKeyWrapper, $ciphertext);
+
         $signatureAsBase = new BigInteger($signature, 256);
 
-        $output->writeln('Signature:');
-        $output->writeln($signatureAsBase->toString());
+        $output->writeln(sprintf('Signature: %s', $signatureAsBase->toString()));
+
+        $publicKeyPath = realpath(__DIR__ . '/../../../keys') . DIRECTORY_SEPARATOR . 'public_pqc.pem';
+
+        $publicKeyWrapper = $mlDsaWrapper->loadPublicKey(file_get_contents($publicKeyPath));
+
+        $verificationResult = $signer->verify($publicKeyWrapper, $ciphertext, $signature);
+
+        $output->writeln(sprintf('Verification: %s', $verificationResult ? 'true' : 'false'));
 
         return Command::SUCCESS;
     }

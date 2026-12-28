@@ -34,4 +34,9 @@ readonly class PublicKeyWrapper
     {
         return $this->getKey()->getComment();
     }
+
+    public function verify(string $message, string $signature): bool
+    {
+        return $this->getKey()->verify($message, $signature);
+    }
 }

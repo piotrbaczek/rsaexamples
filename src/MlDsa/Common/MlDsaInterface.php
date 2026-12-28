@@ -11,4 +11,6 @@ interface MlDsaInterface
     public function loadPublicKey(string $key): PublicKeyWrapper;
 
     public function sign(PrivateKeyWrapper $privateKeyWrapper, string $message): array|string;
+
+    public function verify(PublicKeyWrapper $publicKeyWrapper, string $message, string $signature): bool;
 }

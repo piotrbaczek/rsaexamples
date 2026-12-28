@@ -37,4 +37,9 @@ class MlDsaWrapper implements MlDsaInterface
     {
         return $privateKeyWrapper->sign($message);
     }
+
+    public function verify(PublicKeyWrapper $publicKeyWrapper, string $message, string $signature): bool
+    {
+        return $publicKeyWrapper->verify($message, $signature);
+    }
 }
