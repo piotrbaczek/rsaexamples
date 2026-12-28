@@ -36,7 +36,6 @@ readonly class KeyGenerator
 
         $privateKeyAsString = $privateKey
             ->setPassword($password)
-            ->setContext('rsa/examples')
             ->toString('PKCS8');
 
         $publicKeyAsString = $privateKey->getPublicKey()->toString('PKCS8');
