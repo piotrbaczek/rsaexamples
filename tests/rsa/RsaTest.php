@@ -73,7 +73,7 @@ class RsaTest extends TestCase
         $this->assertInstanceOf(BigInteger::class, $publicExponent);
     }
 
-    public function testsThrowExceptionIfPrivateKeyPasswordIncorrect()
+    public function testThrowExceptionIfPrivateKeyPasswordIncorrect()
     {
         $this->expectException(NoKeyLoadedException::class);
         $this->expectExceptionMessage('Unable to read key');
